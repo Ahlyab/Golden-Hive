@@ -85,6 +85,38 @@ This also creates:
 2. If the page file exists, its rules **override** the Master file
 3. If not, use `design-system/MASTER.md` exclusively
 
+### Step 2c: 21st.dev components via Magic MCP (REQUIRED)
+
+After Step 2 (design system), use **21st.dev** through the **Magic MCP** server (`user-Magic MCP`) before writing large UI from scratch.
+
+**Prerequisites:** Magic MCP enabled in Cursor Settings. Read each tool's JSON schema under the project MCP folder before calling.
+
+| MCP tool | Use when |
+|----------|----------|
+| `21st_magic_component_inspiration` | Browsing patterns; short `searchQuery` (2–4 words) |
+| `21st_magic_component_builder` | New hero, cards, nav, forms, sections |
+| `21st_magic_component_refiner` | Refining one existing component file |
+| `logo_search` | Logo / brand mark needed |
+
+**Typical flow:**
+
+1. **Inspiration** (optional but recommended for new pages):
+   - Tool: `21st_magic_component_inspiration`
+   - Args: `message` (user request), `searchQuery` (e.g. `artisan hero`, `product card grid`)
+
+2. **Build** (required for major sections):
+   - Tool: `21st_magic_component_builder`
+   - Args: `message`, `searchQuery`, `absolutePathToCurrentFile`, `absolutePathToProjectDirectory`, `standaloneRequestQuery`
+   - In `standaloneRequestQuery`, include: component purpose, stack (Next.js + Tailwind), and design tokens from Step 2 (colors, fonts, mood).
+
+3. **Integrate:** Edit repo files — apply snippets, align with design system, fix imports, use project conventions.
+
+4. **Refine** (optional): `21st_magic_component_refiner` on a specific file when polishing UI.
+
+**Skip Step 2c only if:** user says "no 21st" / "skip MCP", or change is trivial (copy/className only), or MCP is unavailable after retry.
+
+Project rule with full details: `.cursor/rules/21st-ui.mdc`
+
 ### Step 3: Supplement with Detailed Searches (as needed)
 
 After getting the design system, use domain searches to get additional details:
@@ -167,6 +199,15 @@ python3 skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness service eleg
 
 **Output:** Complete design system with pattern, style, colors, typography, effects, and anti-patterns.
 
+### Step 2c: 21st.dev via Magic MCP (REQUIRED)
+
+```text
+21st_magic_component_inspiration → searchQuery: "spa hero"
+21st_magic_component_builder → standaloneRequestQuery includes design system colors/fonts
+```
+
+Integrate returned snippets into the codebase; match Step 2 tokens.
+
 ### Step 3: Supplement with Detailed Searches (as needed)
 
 ```bash
@@ -183,7 +224,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "elegant luxury serif" --domain t
 python3 skills/ui-ux-pro-max/scripts/search.py "layout responsive form" --stack html-tailwind
 ```
 
-**Then:** Synthesize design system + detailed searches and implement the design.
+**Then:** Synthesize design system + 21st snippets + detailed searches and implement the design.
 
 ---
 

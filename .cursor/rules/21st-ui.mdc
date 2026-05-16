@@ -1,0 +1,39 @@
+---
+description: Use 21st.dev (Magic MCP) with ui-ux-pro-max for all UI work
+alwaysApply: true
+---
+
+# UI workflow — design system + 21st.dev
+
+When the user asks to build, design, implement, improve, or redesign UI (pages, sections, landing pages, components):
+
+## Required pipeline
+
+1. **Design system** — Read and follow `.cursor/skills/ui-ux-pro-max/SKILL.md`. Run `search.py --design-system` before writing UI.
+2. **21st.dev (Magic MCP)** — Do **not** hand-write large UI blocks (hero, navbar, product cards, pricing, testimonials, forms) until you have used 21st.dev tools, unless the user explicitly says "skip 21st" or "no MCP".
+
+## Magic MCP (server: `user-Magic MCP`)
+
+Before each MCP call, read the tool schema under the project's MCP descriptors.
+
+| Tool | When to use |
+|------|-------------|
+| `21st_magic_component_inspiration` | Explore patterns first; `searchQuery` = 2–4 words (e.g. `honey hero card`) |
+| `21st_magic_component_builder` | New sections/components; pass full paths + `standaloneRequestQuery` with design tokens from Step 1 |
+| `21st_magic_component_refiner` | Improve an existing component file (not full pages) |
+| `logo_search` | Brand/logo needs only |
+
+**Builder/refiner:** Always pass `absolutePathToProjectDirectory` as the repo root (e.g. `/home/.../ui-test`) and the target file's absolute path.
+
+## Integration rules
+
+- Adapt 21st snippets to the design system (colors, fonts, spacing from `--design-system` output).
+- Match the project stack (this repo: **Next.js App Router**, **Tailwind v4**, `app/` components).
+- After MCP returns a snippet, edit project files to integrate — MCP output alone is not the deliverable.
+- Keep accessibility from ui-ux-pro-max checklist (contrast, focus, `cursor-pointer`, no emoji icons).
+
+## Skip 21st only if
+
+- User says to skip 21st / no MCP
+- Tiny change (copy tweak, one className, bugfix with no visual redesign)
+- Magic MCP is disabled or calls fail after retry — then note it and proceed

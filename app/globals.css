@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --honey-primary: #b45309;
+  --honey-secondary: #f59e0b;
+  --honey-cta: #ca8a04;
+  --honey-bg: #fffbeb;
+  --honey-cream: #fef3c7;
+  --honey-text: #451a03;
+  --honey-muted: #78350f;
+  --honey-glass: rgba(255, 251, 235, 0.85);
+  --honey-border: rgba(180, 83, 9, 0.15);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-honey-primary: var(--honey-primary);
+  --color-honey-secondary: var(--honey-secondary);
+  --color-honey-cta: var(--honey-cta);
+  --color-honey-bg: var(--honey-bg);
+  --color-honey-cream: var(--honey-cream);
+  --color-honey-text: var(--honey-text);
+  --color-honey-muted: var(--honey-muted);
+  --font-heading: var(--font-amatic);
+  --font-body: var(--font-cabin);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--honey-bg);
+  color: var(--honey-text);
+  font-family: var(--font-cabin), system-ui, sans-serif;
+}
+
+.honeycomb-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath fill='%23f59e0b' fill-opacity='0.06' d='M28 66L0 50V16L28 0l28 16v34L28 66zm0-12l28-16V22L28 6 0 22v16l28 16z'/%3E%3C/svg%3E");
+}
+
+.glass-card {
+  background: var(--honey-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--honey-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
